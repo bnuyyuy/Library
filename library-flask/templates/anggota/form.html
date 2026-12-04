@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Tambah' if mode == 'tambah' else 'Edit' }} Anggota{% endblock %}
+{% block content %}
+<h3 class="mb-3">{{ 'Tambah' if mode == 'tambah' else 'Edit' }} Anggota</h3>
+{% include '_errors.html' %}
+<form method="post" class="card card-body">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3">
+        <label class="form-label">ID Anggota</label>
+        <input type="text" name="id_anggota" class="form-control" maxlength="4" value="{{ data.id_anggota }}" {% if mode == 'edit' %}readonly{% else %}required{% endif %}>
+        <div class="form-text">Format ID: Axxx, contoh A007.</div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nama</label>
+        <input type="text" name="nama" class="form-control" maxlength="50" value="{{ data.nama }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Alamat</label>
+        <input type="text" name="alamat" class="form-control" maxlength="100" value="{{ data.alamat }}">
+    </div>
+    {% if mode == 'tambah' %}<p class="text-muted small">Tanggal daftar otomatis menggunakan tanggal hari ini.</p>{% endif %}
+    <div>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <a href="{{ url_for('anggota.index') }}" class="btn btn-secondary">Batal</a>
+    </div>
+</form>
+{% endblock %}
