@@ -1,0 +1,5 @@
+body { background-color: #f5f7fb; }
+.table td, .table th { vertical-align: middle; }
+.card { border: 0; box-shadow: 0 0.15rem 0.7rem rgba(0, 0, 0, 0.05); }
+.navbar-brand { font-weight: 700; }
+.pagination { margin-bottom: 1.5rem; }
